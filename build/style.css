@@ -68,6 +68,7 @@ figure.photograph img {
 
 figcaption {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   margin: 0.25rem 0 1rem;
   width: 0;
@@ -77,6 +78,7 @@ figcaption {
 
 ul.img-metadata {
   display: flex;
+  flex-wrap: wrap;
   padding-left: 0;
   margin: 0 auto 0 0;
 }
@@ -88,21 +90,28 @@ ul.img-metadata:not(:has(li)) {
 ul.img-metadata > li {
   margin: 0;
   padding: 0.2rem 0.6rem;
-  font-size: 0.6rem;
+  font-size: 0.5rem;
+  white-space: nowrap;
+}
+
+ul.img-metadata > li:first-child {
+  padding-left: 0;
 }
 
 figcaption > span {
   display: flex;
   align-items: center;
-  font-size: 0.6rem;
+  font-size: 0.5rem;
+  white-space: nowrap;
 }
 
 figcaption > span:first-of-type {
+  margin-left: auto;
   padding: 0 0.2rem 0 0.6rem;
 }
 
 figcaption > span:last-of-type {
-  padding: 0 0.6rem 0 0.2rem;
+  padding: 0 0 0 0.2rem;
 }
 
 img {
