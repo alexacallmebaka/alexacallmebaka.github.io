@@ -55,15 +55,55 @@ li {
   margin: 0.5rem;
 }
 
-li::before {
-  content: "\2022";  /* Add content: \2022 is the CSS Code/unicode for a bullet */
-  color: hsl(186, 82%, 71%); /* Change the color */
-  font-weight: bold; /* If you want it to be bold */
-  display: inline-block; /* Needed to add space between the bullet and the text */
-  width: 1rem; /* Also needed for space (tweak if needed) */
-  margin-left: -1rem; /* Also needed for space (tweak if needed) */
+figure.photograph {
+  max-width: 90%;
+  width: fit-content;
+  margin: 1rem auto;
 }
 
+figure.photograph img {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+figcaption {
+  display: flex;
+  align-items: stretch;
+  margin: 0.25rem 0 1rem;
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+ul.img-metadata {
+  display: flex;
+  padding-left: 0;
+  margin: 0 auto 0 0;
+}
+
+ul.img-metadata:not(:has(li)) {
+  display: none;
+}
+
+ul.img-metadata > li {
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.6rem;
+}
+
+figcaption > span {
+  display: flex;
+  align-items: center;
+  font-size: 0.6rem;
+}
+
+figcaption > span:first-of-type {
+  padding: 0 0.2rem 0 0.6rem;
+}
+
+figcaption > span:last-of-type {
+  padding: 0 0.6rem 0 0.2rem;
+}
 
 img {
   display: block;
@@ -75,8 +115,10 @@ img {
 }
 
 /*image captions.*/
-img + p {
+figure.photograph + p, img + p {
   text-align: center;
+  max-width: 90%;
+  margin: auto;
 }
 
 code {
